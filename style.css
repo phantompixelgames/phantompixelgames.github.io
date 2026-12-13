@@ -1,0 +1,62 @@
+/* Shared styles for phantompixelgames.github.io */
+:root { --navy:#1e2a46; --green:#4ca05a; --green-dark:#327a40; --muted:#5b6474; --card:#ffffff; }
+* { box-sizing:border-box; }
+html { background:linear-gradient(#f6fae8, #e3f0d8); min-height:100%; }
+body { margin:0; font-family:Inter, system-ui, sans-serif; color:var(--navy); line-height:1.6; }
+a { color:var(--green-dark); }
+h1, h2, h3 { font-family:Nunito, sans-serif; font-weight:800; line-height:1.2; }
+
+.site-header { max-width:1000px; margin:0 auto; padding:24px 20px 8px; display:flex; align-items:center; gap:12px; }
+.site-header a.brand { display:flex; align-items:center; gap:12px; color:var(--navy); text-decoration:none; }
+.site-header img { width:36px; height:36px; border-radius:9px; }
+.site-header .name { font-family:Nunito, sans-serif; font-weight:800; font-size:22px; }
+
+main { max-width:1000px; margin:0 auto; padding:8px 20px 48px; }
+.hero h1 { font-size:clamp(32px, 5vw, 48px); margin:28px 0 8px; }
+.hero p { font-size:18px; color:var(--muted); margin:0 0 22px; max-width:640px; }
+.hero .buttons { margin-bottom:40px; }
+
+/* game cards on the homepage */
+.games { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:24px; }
+.game-card { background:var(--card); border-radius:22px; overflow:hidden; box-shadow:0 10px 30px rgba(40,70,30,.10);
+             text-decoration:none; color:inherit; display:flex; flex-direction:column; transition:transform .15s, box-shadow .15s; }
+a.game-card:hover { transform:translateY(-3px); box-shadow:0 16px 36px rgba(40,70,30,.16); }
+.game-card .thumb { aspect-ratio:1024/500; background:#dfe9d6; display:flex; align-items:center; justify-content:center; }
+.game-card .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.game-card .info { padding:18px 20px 22px; }
+.game-card h3 { margin:0 0 6px; font-size:22px; }
+.game-card p { margin:0; color:var(--muted); font-size:15px; }
+.badge { display:inline-block; font-size:13px; font-weight:600; padding:3px 10px; border-radius:999px; margin-bottom:8px; }
+.badge.live { background:#e3f2e5; color:var(--green-dark); }
+.badge.soon { background:#fff1cc; color:#8a6200; }
+.game-card.soon .thumb { font-family:Nunito, sans-serif; font-weight:800; font-size:28px; color:#9bb08d; }
+
+/* game page */
+.game-hero { background:var(--card); border-radius:24px; overflow:hidden; box-shadow:0 10px 30px rgba(40,70,30,.10); }
+.game-hero img.banner { width:100%; display:block; }
+.game-hero .body { padding:24px 28px 28px; display:grid; grid-template-columns:96px 1fr; gap:20px; align-items:start; }
+.game-hero .icon { width:96px; height:96px; border-radius:22px; }
+.game-hero h1 { margin:0 0 6px; font-size:clamp(26px, 4vw, 34px); }
+.game-hero p { margin:0 0 16px; color:var(--muted); }
+.buttons { display:flex; flex-wrap:wrap; gap:12px; }
+.btn { display:inline-block; padding:12px 22px; border-radius:999px; font-weight:600; text-decoration:none; }
+.btn.primary { background:var(--green); color:#fff; }
+.btn.secondary { background:#eef5e6; color:var(--green-dark); }
+.btn.youtube { background:#e62117; color:#fff; }
+.game-card .thumb.play { position:relative; }
+.game-card .thumb.play::after { content:"\25B6"; position:absolute; width:64px; height:64px; border-radius:50%; background:rgba(230,33,23,.92);
+  color:#fff; font-size:26px; display:flex; align-items:center; justify-content:center; padding-left:5px; box-shadow:0 6px 16px rgba(0,0,0,.25); }
+.game-card .watch { display:block; margin-top:8px; color:#e62117; font-weight:600; }
+.section { margin-top:40px; }
+.section h2 { font-size:26px; margin:0 0 14px; }
+.shots { display:flex; gap:16px; overflow-x:auto; padding-bottom:10px; scroll-snap-type:x mandatory; }
+.shots img { height:420px; border-radius:18px; box-shadow:0 8px 20px rgba(40,70,30,.12); scroll-snap-align:start; flex:none; }
+.features { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:16px; padding:0; list-style:none; }
+.features li { background:var(--card); border-radius:16px; padding:16px 18px; box-shadow:0 4px 14px rgba(40,70,30,.07); }
+.features b { display:block; font-family:Nunito, sans-serif; font-size:18px; margin-bottom:2px; }
+.video { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; box-shadow:0 8px 20px rgba(40,70,30,.12); background:#000; }
+.video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+.site-footer { max-width:1000px; margin:0 auto; padding:24px 20px 40px; color:var(--muted); font-size:15px; display:flex; flex-wrap:wrap; gap:18px; }
+.site-footer a { text-decoration:none; font-weight:600; }
+@media (max-width:560px) { .game-hero .body { grid-template-columns:1fr; } .shots img { height:340px; } }
