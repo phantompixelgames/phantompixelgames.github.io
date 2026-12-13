@@ -8,7 +8,8 @@ h1, h2, h3 { font-family:Nunito, sans-serif; font-weight:800; line-height:1.2; }
 
 .site-header { max-width:1000px; margin:0 auto; padding:24px 20px 8px; display:flex; align-items:center; gap:12px; }
 .site-header a.brand { display:flex; align-items:center; gap:12px; color:var(--navy); text-decoration:none; }
-.site-header img { width:36px; height:36px; border-radius:9px; }
+.site-header img.logo { height:52px; width:auto; display:block; }
+@media (max-width:560px) { .site-header img.logo { height:40px; } }
 .site-header .name { font-family:Nunito, sans-serif; font-weight:800; font-size:22px; }
 
 main { max-width:1000px; margin:0 auto; padding:8px 20px 48px; }
